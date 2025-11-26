@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* MODERN APPLE STYLE - Dark with Green Accents */
+  --background: oklch(0.08 0 0); /* Deep dark background */
+  --foreground: oklch(0.95 0 0); /* Clean white text */
+  --card: oklch(0.12 0.02 140); /* Subtle dark green card */
+  --card-foreground: oklch(0.92 0.05 140); /* Light text */
+  --popover: oklch(0.12 0.02 140);
+  --popover-foreground: oklch(0.92 0.05 140);
+  --primary: oklch(0.65 0.18 140); /* Refined green */
+  --primary-foreground: oklch(0.08 0 0); /* Dark text on green */
+  --secondary: oklch(0.18 0.03 140); /* Subtle secondary */
+  --secondary-foreground: oklch(0.88 0.05 140);
+  --muted: oklch(0.15 0.02 140); /* Muted background */
+  --muted-foreground: oklch(0.65 0.03 140);
+  --accent: oklch(0.65 0.18 140); /* Clean green accent */
+  --accent-foreground: oklch(0.08 0 0);
+  --destructive: oklch(0.6 0.22 25); /* Clean red */
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.22 0.03 140); /* Subtle borders */
+  --input: oklch(0.15 0.02 140);
+  --ring: oklch(0.65 0.18 140 / 0.3); /* Subtle ring */
+  --chart-1: oklch(0.65 0.18 140);
+  --chart-2: oklch(0.55 0.15 160);
+  --chart-3: oklch(0.75 0.16 120);
+  --chart-4: oklch(0.45 0.12 180);
+  --chart-5: oklch(0.85 0.14 100);
+  --radius: 1rem; /* Apple-style rounded corners */
+  --sidebar: oklch(0.12 0.02 140);
+  --sidebar-foreground: oklch(0.92 0.05 140);
+  --sidebar-primary: oklch(0.65 0.18 140);
+  --sidebar-primary-foreground: oklch(0.08 0 0);
+  --sidebar-accent: oklch(0.18 0.03 140);
+  --sidebar-accent-foreground: oklch(0.88 0.05 140);
+  --sidebar-border: oklch(0.22 0.03 140);
+  --sidebar-ring: oklch(0.65 0.18 140 / 0.3);
+}
+
+.dark {
+  /* Enhanced Apple-style dark mode */
+  --background: oklch(0.05 0 0); /* Pure deep black */
+  --foreground: oklch(0.98 0.02 140); /* Crisp white with hint of green */
+  --card: oklch(0.1 0.02 140);
+  --card-foreground: oklch(0.95 0.05 140);
+  --popover: oklch(0.1 0.02 140);
+  --popover-foreground: oklch(0.95 0.05 140);
+  --primary: oklch(0.7 0.2 140); /* Vibrant but refined green */
+  --primary-foreground: oklch(0.05 0 0);
+  --secondary: oklch(0.15 0.03 140);
+  --secondary-foreground: oklch(0.95 0.05 140);
+  --muted: oklch(0.12 0.02 140);
+  --muted-foreground: oklch(0.7 0.03 140);
+  --accent: oklch(0.7 0.2 140);
+  --accent-foreground: oklch(0.05 0 0);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.2 0.03 140);
+  --input: oklch(0.12 0.02 140);
+  --ring: oklch(0.7 0.2 140 / 0.3);
+}
+
+@theme inline {
+  --font-sans: 'Poppins', sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/30;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Apple-style subtle background with glass effect */
+    background: radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.04) 0%, transparent 40%),
+      linear-gradient(180deg, oklch(0.05 0 0) 0%, oklch(0.08 0 0) 100%);
+    background-attachment: fixed;
+  }
+
+  /* Apple-style refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.6), rgba(22, 163, 74, 0.8));
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.8), rgba(22, 163, 74, 1));
+  }
+}
+
+@layer components {
+  /* Apple-style Discord button with glass morphism */
+  .btn-discord {
+    background: rgba(88, 101, 242, 0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    color: white !important;
+    border: 1px solid rgba(88, 101, 242, 0.3) !important;
+    border-radius: 16px !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 8px 32px rgba(88, 101, 242, 0.2), 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  .btn-discord:hover {
+    background: rgba(88, 101, 242, 1) !important;
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 16px 48px rgba(88, 101, 242, 0.3), 0 4px 16px rgba(0, 0, 0, 0.15), inset 0 1px 0
+      rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(88, 101, 242, 0.5) !important;
+  }
+
+  /* Apple-style gaming button with glass morphism */
+  .btn-gaming {
+    background: rgba(34, 197, 94, 0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    color: rgba(0, 0, 0, 0.9) !important;
+    border: 1px solid rgba(34, 197, 94, 0.3) !important;
+    border-radius: 16px !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.2), 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  .btn-gaming:hover {
+    background: rgba(34, 197, 94, 1) !important;
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 16px 48px rgba(34, 197, 94, 0.3), 0 4px 16px rgba(0, 0, 0, 0.15), inset 0 1px 0
+      rgba(255, 255, 255, 0.3) !important;
+    border-color: rgba(34, 197, 94, 0.5) !important;
+  }
+
+  /* Apple-style glass morphism cards */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(34, 197, 94, 0.2) !important;
+    transform: translateY(-4px) !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(34, 197, 94, 0.1), inset
+      0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Apple-style header glass effect */
+  .glass-header {
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  }
+
+  /* Apple-style text gradient */
+  .text-gradient-apple {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(34, 197, 94, 0.9) 50%,
+      rgba(255, 255, 255, 0.8) 100%
+    ) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+  }
+}
+
+/* Apple-style refined animations */
+@keyframes apple-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.4);
+  }
+}
+
+@keyframes apple-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes apple-pulse {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.animate-apple-glow {
+  animation: apple-glow 3s ease-in-out infinite;
+}
+
+.animate-apple-float {
+  animation: apple-float 4s ease-in-out infinite;
+}
+
+.animate-apple-pulse {
+  animation: apple-pulse 2s ease-in-out infinite;
+}
+
+/* Apple-style focus states */
+.focus-apple:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3) !important;
+  border-color: rgba(34, 197, 94, 0.5) !important;
+}
